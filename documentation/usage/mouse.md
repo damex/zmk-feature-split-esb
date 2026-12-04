@@ -38,11 +38,19 @@ Dongle (central): enable listener.
 #include "esb_shared.dtsi"
 &mouse_listener { status = "okay"; };
 ```
+`.conf`:
+```conf
+CONFIG_ZMK_POINTING=y
+```
 Mouse (peripheral): claim pipe, bind sensor.
 ```dts
 #include "esb_shared.dtsi"
 / { chosen { zmk,esb-self = &mouse; }; };
 &mouse_split { device = <&your_sensor>; };
+```
+`.conf`:
+```conf
+CONFIG_ZMK_POINTING=y
 ```
 Two mice, same shape: second child, second `mouse_split@1` and listener. Each mouse
 binds its own split and disables the other mouse's split. Peripheral nodes under
