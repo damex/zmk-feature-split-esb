@@ -56,9 +56,9 @@ DT side: shared dtsi every device includes, plus role-specific lines. Everything
 reports to the dongle (central). Two examples, by peripheral count and what each
 sources.
 
-- [One peripheral: a mouse](docs/usage/mouse.md)
-- [Two peripherals: a split keyboard](docs/usage/split-keyboard.md)
-- [Wire relay: one half over UART](docs/usage/wire-relay.md)
+- [One peripheral: a mouse](documentation/usage/mouse.md)
+- [Two peripherals: a split keyboard](documentation/usage/split-keyboard.md)
+- [Wire relay: one half over UART](documentation/usage/wire-relay.md)
 
 | DT property | Value |
 |---|---|
