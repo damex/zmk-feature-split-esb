@@ -58,6 +58,7 @@ sources.
 
 - [One peripheral: a mouse](documentation/usage/mouse.md)
 - [Two peripherals: a split keyboard](documentation/usage/split-keyboard.md)
+- [Split keyboard and mouse](documentation/usage/split-keyboard-and-mouse.md)
 - [Wire relay: one half over UART](documentation/usage/wire-relay.md)
 
 | DT property | Value |
