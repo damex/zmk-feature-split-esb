@@ -37,6 +37,17 @@ ZMK split. Key positions deliver natively, no per-key listener.
 #include "esb_shared.dtsi"
 ```
 
+`.conf`:
+
+```conf
+CONFIG_ZMK_SPLIT=y
+CONFIG_ZMK_SPLIT_BLE=n
+CONFIG_ZMK_SPLIT_WIRED=n
+CONFIG_ZMK_SPLIT_ESB=y
+CONFIG_ESB_MAX_PAYLOAD_LENGTH=48
+CONFIG_ZMK_SPLIT_ROLE_CENTRAL=y
+```
+
 ## Left half
 
 Left half (peripheral): claim pipe 0, own kscan.
@@ -46,6 +57,16 @@ Left half (peripheral): claim pipe 0, own kscan.
 / { chosen { zmk,esb-self = &left; }; };
 ```
 
+`.conf`:
+
+```conf
+CONFIG_ZMK_SPLIT=y
+CONFIG_ZMK_SPLIT_BLE=n
+CONFIG_ZMK_SPLIT_WIRED=n
+CONFIG_ZMK_SPLIT_ESB=y
+CONFIG_ESB_MAX_PAYLOAD_LENGTH=48
+```
+
 ## Right half
 
 Right half (peripheral): claim pipe 1.
@@ -53,4 +74,14 @@ Right half (peripheral): claim pipe 1.
 ```dts
 #include "esb_shared.dtsi"
 / { chosen { zmk,esb-self = &right; }; };
+```
+
+`.conf`:
+
+```conf
+CONFIG_ZMK_SPLIT=y
+CONFIG_ZMK_SPLIT_BLE=n
+CONFIG_ZMK_SPLIT_WIRED=n
+CONFIG_ZMK_SPLIT_ESB=y
+CONFIG_ESB_MAX_PAYLOAD_LENGTH=48
 ```
