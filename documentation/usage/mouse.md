@@ -1,8 +1,11 @@
-# One peripheral: a mouse
+# Mouse
 
 Pointer motion: input events, routed by one `zmk,input-split` per pipe.
 
+## Shared devicetree
+
 Shared (`esb_shared.dtsi`), every device:
+
 ```dts
 / {
     esb_link {
@@ -33,28 +36,44 @@ Shared (`esb_shared.dtsi`), every device:
     };
 };
 ```
+
+## Dongle
+
 Dongle (central): enable listener.
+
 ```dts
 #include "esb_shared.dtsi"
 &mouse_listener { status = "okay"; };
 ```
+
 `.conf`:
+
 ```conf
 CONFIG_ZMK_POINTING=y
 ```
+
+## Mouse
+
 Mouse (peripheral): claim pipe, bind sensor.
+
 ```dts
 #include "esb_shared.dtsi"
 / { chosen { zmk,esb-self = &mouse; }; };
 &mouse_split { device = <&your_sensor>; };
 ```
+
 `.conf`:
+
 ```conf
 CONFIG_ZMK_POINTING=y
 ```
-Lossy motion (optional), in `esb_shared.dtsi`.
+
+## Lossy motion (optional)
+
+In `esb_shared.dtsi`.
 Motion goes without ACK.
 Motion from a dropped packet arrives with the next one.
+
 ```dts
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 / {
@@ -63,6 +82,9 @@ Motion from a dropped packet arrives with the next one.
     };
 };
 ```
+
+## Two mice
+
 Two mice, same shape: second child, second `mouse_split@1` and listener. Each mouse
 binds its own split and disables the other mouse's split. Peripheral nodes under
 `esb_link` stay enabled on every device, `zmk,esb-self` alone picks the pipe.
