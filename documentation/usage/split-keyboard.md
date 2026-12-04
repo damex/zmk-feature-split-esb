@@ -1,9 +1,12 @@
-# Two peripherals: a split keyboard
+# Split keyboard
 
 Both halves are peripherals, report to the dongle, never to each other. Key positions
 ride the transport directly, no input-split. Left pipe 0, right pipe 1.
 
+## Shared devicetree
+
 Shared (`esb_shared.dtsi`):
+
 ```dts
 / {
     esb_link {
@@ -24,20 +27,30 @@ Shared (`esb_shared.dtsi`):
     };
 };
 ```
+
+## Dongle
+
 Dongle (central): holds keymap and matrix transform spanning both halves, standard
 ZMK split. Key positions deliver natively, no per-key listener.
+
 ```dts
 #include "esb_shared.dtsi"
 ```
+
+## Left half
+
 Left half (peripheral): claim pipe 0, own kscan.
+
 ```dts
 #include "esb_shared.dtsi"
 / { chosen { zmk,esb-self = &left; }; };
 ```
+
+## Right half
+
 Right half (peripheral): claim pipe 1.
+
 ```dts
 #include "esb_shared.dtsi"
 / { chosen { zmk,esb-self = &right; }; };
 ```
-Keys deliver, but peripheral-count limit below applies: no global-behavior broadcast,
-no HID-indicator forwarding.
