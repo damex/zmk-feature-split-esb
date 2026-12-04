@@ -52,6 +52,17 @@ Mouse (peripheral): claim pipe, bind sensor.
 ```conf
 CONFIG_ZMK_POINTING=y
 ```
+Lossy motion (optional), in `esb_shared.dtsi`.
+Motion goes without ACK.
+Motion from a dropped packet arrives with the next one.
+```dts
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+/ {
+    esb_link {
+        lossy-codes = <INPUT_EV_REL INPUT_REL_X>, <INPUT_EV_REL INPUT_REL_Y>;
+    };
+};
+```
 Two mice, same shape: second child, second `mouse_split@1` and listener. Each mouse
 binds its own split and disables the other mouse's split. Peripheral nodes under
 `esb_link` stay enabled on every device, `zmk,esb-self` alone picks the pipe.

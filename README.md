@@ -106,16 +106,6 @@ the cursor back. A gap past 8192 counts resyncs the baseline, and so does
 silence past `peripheral-timeout-ms`. Each lossy pair keeps one total per
 peripheral: a second pointer device's lossy axes stay plain deltas.
 
-Example for a mouse:
-```dts
-#include <zephyr/dt-bindings/input/input-event-codes.h>
-&esb_link {
-    lossy-codes
-        = <INPUT_EV_REL INPUT_REL_X>
-        , <INPUT_EV_REL INPUT_REL_Y>;
-};
-```
-
 Tunables (Kconfig, defaults shown):
 
 | Option | Default | Notes |
