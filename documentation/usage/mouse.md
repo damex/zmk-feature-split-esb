@@ -1,10 +1,11 @@
 # Mouse
 
-Pointer motion: input events, routed by one `zmk,input-split` per pipe.
+Mouse reports to one dongle on pipe 0.
+Mouse motion rides one `zmk,input-split` as input events.
 
 ## Shared devicetree
 
-Shared (`esb_shared.dtsi`), every device:
+Every device includes `esb_shared.dtsi`.
 
 ```dts
 / {
@@ -39,7 +40,7 @@ Shared (`esb_shared.dtsi`), every device:
 
 ## Dongle
 
-Dongle (central): enable listener.
+Central. Enables mouse listener.
 
 ```dts
 #include "esb_shared.dtsi"
@@ -60,7 +61,7 @@ CONFIG_ZMK_POINTING=y
 
 ## Mouse
 
-Mouse (peripheral): claim pipe, bind sensor.
+Peripheral. Claims pipe 0, binds sensor.
 
 ```dts
 #include "esb_shared.dtsi"
@@ -81,7 +82,7 @@ CONFIG_ZMK_POINTING=y
 
 ## Lossy motion (optional)
 
-In `esb_shared.dtsi`.
+Add to `esb_shared.dtsi`.
 Motion goes without ACK.
 Motion from a dropped packet arrives with the next one.
 

@@ -1,11 +1,12 @@
 # Wire relay
 
-One half runs ESB, other rides UART to it. ESB half relays wire frames onto own
-ESB pipe. Dongle sees a normal peripheral.
+One half runs ESB, other rides UART to it.
+ESB half relays wire frames onto own ESB pipe.
+Dongle sees a normal peripheral.
 
 ## Shared devicetree
 
-Shared (`esb_shared.dtsi`):
+Every device includes `esb_shared.dtsi`.
 
 ```dts
 / {
@@ -30,7 +31,7 @@ Shared (`esb_shared.dtsi`):
 
 ## Dongle
 
-Dongle (central): holds keymap and matrix transform spanning both halves.
+Central. Holds keymap and matrix transform spanning both halves.
 
 ```dts
 #include "esb_shared.dtsi"
@@ -49,7 +50,7 @@ CONFIG_ZMK_SPLIT_ROLE_CENTRAL=y
 
 ## Relay half
 
-Relay half (ESB + wire central):
+Peripheral on ESB. Wire central for the wire half.
 
 ```dts
 #include "esb_shared.dtsi"
@@ -76,7 +77,7 @@ CONFIG_ZMK_SPLIT_ESB_WIRE_RELAY=y
 
 ## Wire half
 
-Wire half (no radio):
+Peripheral on wire. No radio.
 
 ```dts
 #include "esb_shared.dtsi"
@@ -104,16 +105,18 @@ CONFIG_ZMK_SPLIT_ESB_PERIPHERAL_TRANSPORT_WIRE=y
 
 ### Full duplex
 
-Full duplex (two pins, TX + RX between halves): `wire-mode` default, stock
-pinctrl on both sides. Central commands (behaviors, HID indicators) reach wire
-half.
+Two pins, TX + RX between halves.
+`wire-mode` default, stock pinctrl on both sides.
+Central commands (behaviors, HID indicators) reach wire half.
 
 ### Simplex
 
-Simplex (single data pin, TRRS with one signal line): `wire-mode = "simplex"`
-in the shared node. Wire peer only sends, its receiver only listens, nothing
-travels back. Wire side needs pinctrl override so its TX lands on the shared
-pin. `nice_nano` defaults to TX=P0.06 and RX=P0.08. Here we put wire on P0.08:
+Single data pin, TRRS with one signal line.
+`wire-mode = "simplex"` in the shared node.
+Wire peer only sends, its receiver only listens, nothing travels back.
+Wire side needs pinctrl override so its TX lands on the shared pin.
+`nice_nano` defaults to TX=P0.06 and RX=P0.08.
+Example puts wire on P0.08.
 
 ```dts
 &uart0_default {
