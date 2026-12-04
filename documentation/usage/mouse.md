@@ -82,9 +82,3 @@ Motion from a dropped packet arrives with the next one.
     };
 };
 ```
-
-## Two mice
-
-Two mice, same shape: second child, second `mouse_split@1` and listener. Each mouse
-binds its own split and disables the other mouse's split. Peripheral nodes under
-`esb_link` stay enabled on every device, `zmk,esb-self` alone picks the pipe.
