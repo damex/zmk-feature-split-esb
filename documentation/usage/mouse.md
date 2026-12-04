@@ -1,0 +1,49 @@
+# One peripheral: a mouse
+
+Pointer motion: input events, routed by one `zmk,input-split` per pipe.
+
+Shared (`esb_shared.dtsi`), every device:
+```dts
+/ {
+    esb_link {
+        compatible = "zmk,split-esb";
+        base-address = [E7 D3 9A 5C];
+        peripherals {
+            mouse: peripheral_mouse {
+                pipe = <0>;
+                prefix = <0x4B>;
+                weight = <1>;
+            };
+        };
+    };
+
+    split_inputs {
+        #address-cells = <1>;
+        #size-cells = <0>;
+        mouse_split: mouse_split@0 {
+            compatible = "zmk,input-split";
+            reg = <0>;
+        };
+    };
+
+    mouse_listener: mouse_listener {
+        compatible = "zmk,input-listener";
+        status = "disabled";
+        device = <&mouse_split>;
+    };
+};
+```
+Dongle (central): enable listener.
+```dts
+#include "esb_shared.dtsi"
+&mouse_listener { status = "okay"; };
+```
+Mouse (peripheral): claim pipe, bind sensor.
+```dts
+#include "esb_shared.dtsi"
+/ { chosen { zmk,esb-self = &mouse; }; };
+&mouse_split { device = <&your_sensor>; };
+```
+Two mice, same shape: second child, second `mouse_split@1` and listener. Each mouse
+binds its own split and disables the other mouse's split. Peripheral nodes under
+`esb_link` stay enabled on every device, `zmk,esb-self` alone picks the pipe.
