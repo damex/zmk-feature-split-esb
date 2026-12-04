@@ -36,6 +36,17 @@ Dongle (central): holds keymap and matrix transform spanning both halves.
 #include "esb_shared.dtsi"
 ```
 
+`.conf`:
+
+```conf
+CONFIG_ZMK_SPLIT=y
+CONFIG_ZMK_SPLIT_BLE=n
+CONFIG_ZMK_SPLIT_WIRED=n
+CONFIG_ZMK_SPLIT_ESB=y
+CONFIG_ESB_MAX_PAYLOAD_LENGTH=48
+CONFIG_ZMK_SPLIT_ROLE_CENTRAL=y
+```
+
 ## Relay half
 
 Relay half (ESB + wire central):
@@ -55,6 +66,11 @@ Relay half (ESB + wire central):
 `.conf`:
 
 ```conf
+CONFIG_ZMK_SPLIT=y
+CONFIG_ZMK_SPLIT_BLE=n
+CONFIG_ZMK_SPLIT_WIRED=n
+CONFIG_ZMK_SPLIT_ESB=y
+CONFIG_ESB_MAX_PAYLOAD_LENGTH=48
 CONFIG_ZMK_SPLIT_ESB_WIRE_RELAY=y
 ```
 
@@ -76,6 +92,11 @@ Wire half (no radio):
 `.conf`:
 
 ```conf
+CONFIG_ZMK_SPLIT=y
+CONFIG_ZMK_SPLIT_BLE=n
+CONFIG_ZMK_SPLIT_WIRED=n
+CONFIG_ZMK_SPLIT_ESB=y
+CONFIG_ESB_MAX_PAYLOAD_LENGTH=48
 CONFIG_ZMK_SPLIT_ESB_PERIPHERAL_TRANSPORT_WIRE=y
 ```
 
