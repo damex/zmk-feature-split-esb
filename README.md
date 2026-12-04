@@ -52,14 +52,13 @@ four peripherals. On a central with `CONFIG_ZMK_SPLIT_ESB_HID_RELAY=y`, raise
 arriving then drops without an ACK. Size it with the link counters: `full` above 0
 means it overflowed.
 
-DT side: shared dtsi every device includes, plus role-specific lines. Everything
-reports to the dongle (central). Two examples, by peripheral count and what each
-sources.
+Everything reports to the dongle (central).
+Each usage example has full devicetree and `.conf` for every device.
 
-- [One peripheral: a mouse](documentation/usage/mouse.md)
-- [Two peripherals: a split keyboard](documentation/usage/split-keyboard.md)
+- [Mouse](documentation/usage/mouse.md)
+- [Split keyboard](documentation/usage/split-keyboard.md)
 - [Split keyboard and mouse](documentation/usage/split-keyboard-and-mouse.md)
-- [Wire relay: one half over UART](documentation/usage/wire-relay.md)
+- [Wire relay](documentation/usage/wire-relay.md)
 
 | DT property | Value |
 |---|---|
